@@ -1,0 +1,18 @@
+[
+  {
+    "id": "00000000-0000-4000-8000-000000000001",
+    "input": {
+      "species": "dog",
+      "age": 5,
+      "weight": 20,
+      "size": "medium"
+    },
+    "result": {
+      "humanAge": 39,
+      "lifeStage": "adult",
+      "dailyFoodG": 500
+    },
+    "createdAt": "2026-12-14T08:00:00.000Z",
+    "author": "Bimagambet Miras 251177"
+  }
+]
