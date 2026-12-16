@@ -1,0 +1,10 @@
+<%- include('partials/header') %>
+<h1><%= status %></h1>
+<p><%= message %></p>
+<% if (details && Object.keys(details).length) { %>
+  <ul class="error-list">
+    <% for (const text of Object.values(details)) { %><li><%= text %></li><% } %>
+  </ul>
+<% } %>
+<p><a href="/">Home</a> · <a href="/pets">Pets</a></p>
+<%- include('partials/footer') %>

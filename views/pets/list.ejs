@@ -1,0 +1,60 @@
+<%- include('../partials/header') %>
+<h1>Pets</h1>
+
+<form class="filters" method="get" action="/pets">
+  <div>
+    <label for="q">Search</label>
+    <input id="q" name="q" type="search" maxlength="<%= petSchema.name.max * 2 %>" value="<%= query.q ?? '' %>" placeholder="name, breed, notes">
+  </div>
+  <div>
+    <label for="species">Species</label>
+    <select id="species" name="species">
+      <option value="">All</option>
+      <% for (const v of enums.SPECIES) { %><option value="<%= v %>" <%= query.species === v ? 'selected' : '' %>><%= v %></option><% } %>
+    </select>
+  </div>
+  <div>
+    <label for="status">Status</label>
+    <select id="status" name="status">
+      <option value="">All</option>
+      <% for (const v of enums.STATUSES) { %><option value="<%= v %>" <%= query.status === v ? 'selected' : '' %>><%= v %></option><% } %>
+    </select>
+  </div>
+  <div>
+    <label for="sort">Sort by</label>
+    <select id="sort" name="sort">
+      <% for (const v of enums.SORT_FIELDS) { %><option value="<%= v %>" <%= query.sort === v ? 'selected' : '' %>><%= v %></option><% } %>
+    </select>
+  </div>
+  <div>
+    <label for="order">Order</label>
+    <select id="order" name="order">
+      <option value="asc" <%= query.order === 'asc' ? 'selected' : '' %>>ascending</option>
+      <option value="desc" <%= query.order === 'desc' ? 'selected' : '' %>>descending</option>
+    </select>
+  </div>
+  <button type="submit">Apply</button>
+</form>
+
+<p><%= pets.length %> found · <a href="/pets/new">Add a pet</a></p>
+
+<% if (pets.length === 0) { %>
+  <p>No pets match these filters.</p>
+<% } else { %>
+  <div class="scroll">
+    <table>
+      <tr><th>Name</th><th>Species</th><th>Breed</th><th>Age (months)</th><th>Vaccinated</th><th>Status</th></tr>
+      <% for (const pet of pets) { %>
+        <tr>
+          <td><a href="/pets/<%= pet.id %>"><%= pet.name %></a></td>
+          <td><%= pet.species %></td>
+          <td><%= pet.breed %></td>
+          <td><%= pet.ageMonths %></td>
+          <td><%= pet.vaccinated ? 'yes' : 'no' %></td>
+          <td><span class="badge <%= pet.status %>"><%= pet.status %></span></td>
+        </tr>
+      <% } %>
+    </table>
+  </div>
+<% } %>
+<%- include('../partials/footer') %>

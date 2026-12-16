@@ -1,0 +1,52 @@
+<%- include('../partials/header') %>
+<h1><%= isEdit ? 'Edit pet' : 'New pet' %></h1>
+
+<% if (Object.keys(errors).length) { %>
+  <ul class="error-list">
+    <% for (const text of Object.values(errors)) { %><li><%= text %></li><% } %>
+  </ul>
+<% } %>
+
+<form method="post" action="<%= isEdit ? '/pets/' + pet.id : '/pets' %>">
+  <label for="name">Name</label>
+  <input id="name" name="name" type="text" required minlength="<%= petSchema.name.min %>" maxlength="<%= petSchema.name.max %>" value="<%= pet.name ?? '' %>">
+  <p class="error"><%= errors.name %></p>
+
+  <label for="species">Species</label>
+  <select id="species" name="species" required>
+    <option value="">Choose...</option>
+    <% for (const v of enums.SPECIES) { %><option value="<%= v %>" <%= pet.species === v ? 'selected' : '' %>><%= v %></option><% } %>
+  </select>
+  <p class="error"><%= errors.species %></p>
+
+  <label for="breed">Breed</label>
+  <input id="breed" name="breed" type="text" required minlength="<%= petSchema.breed.min %>" maxlength="<%= petSchema.breed.max %>" value="<%= pet.breed ?? '' %>">
+  <p class="error"><%= errors.breed %></p>
+
+  <label for="ageMonths">Age (months)</label>
+  <input id="ageMonths" name="ageMonths" type="number" required step="1" min="<%= petSchema.ageMonths.min %>" max="<%= petSchema.ageMonths.max %>" value="<%= pet.ageMonths ?? '' %>">
+  <p class="error"><%= errors.ageMonths %></p>
+
+  <label for="sex">Sex</label>
+  <select id="sex" name="sex" required>
+    <option value="">Choose...</option>
+    <% for (const v of enums.SEXES) { %><option value="<%= v %>" <%= pet.sex === v ? 'selected' : '' %>><%= v %></option><% } %>
+  </select>
+  <p class="error"><%= errors.sex %></p>
+
+  <label for="status">Status</label>
+  <select id="status" name="status">
+    <% for (const v of enums.STATUSES) { %><option value="<%= v %>" <%= pet.status === v ? 'selected' : '' %>><%= v %></option><% } %>
+  </select>
+  <p class="error"><%= errors.status %></p>
+
+  <label class="check"><input type="checkbox" name="vaccinated" <%= (pet.vaccinated === true || pet.vaccinated === 'on') ? 'checked' : '' %>> Vaccinated</label>
+
+  <label for="notes">Notes</label>
+  <textarea id="notes" name="notes" rows="4" maxlength="<%= petSchema.notes.max %>"><%= pet.notes ?? '' %></textarea>
+  <p class="error"><%= errors.notes %></p>
+
+  <button type="submit"><%= isEdit ? 'Save changes' : 'Create pet' %></button>
+</form>
+<p><a href="/pets">Cancel</a></p>
+<%- include('../partials/footer') %>
