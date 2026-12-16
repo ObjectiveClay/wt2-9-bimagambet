@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> · Pet Adoption Center</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">Pet Adoption Center</a>
+    <nav>
+      <a href="/pets">Pets</a>
+      <a href="/pets/new">Add pet</a>
+      <a href="/calculator">Calculator</a>
+      <a href="/about">About</a>
+    </nav>
+  </header>
+  <main>
+    <% if (message) { %><p class="flash"><%= message %></p><% } %>
